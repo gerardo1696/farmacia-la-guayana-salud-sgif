@@ -1,0 +1,12 @@
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import productsRouter from './routes/products.js';
+dotenv.config();
+const app = express();
+app.use(cors()); app.use(express.json());
+const db = { products:[{id:1,code:'PARA-500',name:'Paracetamol 500mg',price:2.5}] };
+app.get('/', (req,res)=> res.json({ok:true}));
+app.use('/api/products', productsRouter(db));
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, ()=> console.log('SGIF backend on http://localhost:'+PORT));
